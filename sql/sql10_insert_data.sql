@@ -53,9 +53,17 @@ INSERT INTO Bibliothécaire(nomBibliothécaire, prenomBibliothécaire, Tel)
 VALUES ('KOMLAN','Koffi' , 90046040),
 ('DE SOUZA','Nadia', 90004060);
 
-INSERT INTO Emprunt(dateEmprunt, numUsager, numExemplaire, numBibliothécaire)
-VALUES('2026-02-01', 1, 7, 1),
-('2026-01-20', 2, 8, 2),
-('2026-02-10', 3, 9, 1),
-('2026-02-11', 1, 10, 2);
+INSERT INTO Emprunt(numUsager, numExemplaire, numBibliothécaire, dateEmprunt, dateRetour)
+VALUES(1, 7, 1, '2026-02-01', '2026-02-10'),
+(2, 8, 2, '2026-01-20', '2026-02-28'),
+(3, 9, 1, '2026-02-10', '2026-02-20'),
+(1, 10, 2, '2026-02-11', '2026-02-21');
+
+DELETE FROM Emprunt 
+WHERE numEmprunt BETWEEN 6 AND 9;
+
+UPDATE Emprunt SET dateRetour = '2026-02-10' WHERE numEmprunt = 2;
+UPDATE Emprunt SET dateRetour = '2026-02-28' WHERE numEmprunt = 3;
+UPDATE Emprunt SET dateRetour = '2026-02-20' WHERE numEmprunt = 4;
+UPDATE Emprunt SET dateRetour = '2026-02-21' WHERE numEmprunt = 5;
 

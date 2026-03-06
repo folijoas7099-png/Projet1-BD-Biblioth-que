@@ -64,3 +64,5 @@ numExemplaire INT FOREIGN KEY REFERENCES Exemplaire(numExemplaire),
 numBibliothécaire INT FOREIGN KEY REFERENCES Bibliothécaire(numBibliothécaire),
 dateEmprunt DATE);
 
+ALTER TABLE Emprunt ADD dateRetour DATE;
+
